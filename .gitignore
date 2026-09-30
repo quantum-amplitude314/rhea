@@ -23,7 +23,6 @@ next-env.d.ts
 
 # wrangler local secrets
 .dev.vars
-assets/
 .agents
 AGENTS.md 
 CLAUDE.md
