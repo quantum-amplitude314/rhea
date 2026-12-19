@@ -2,14 +2,15 @@ import "server-only";
 
 import { ORPCError } from "@orpc/client";
 import { notFound, redirect } from "next/navigation";
-import { parsePosition } from "@/lib/navigation";
+import { openQuestionHref, parsePosition } from "@/lib/navigation";
 import { apiClient } from "@/server/api";
 
 const handleApiError = (error: unknown): never => {
   if (error instanceof ORPCError) {
-    const { code } = error;
+    const { code, data } = error;
     if (code === "UNAUTHORIZED") redirect("/");
     if (code === "NOT_FOUND") notFound();
+    if (code === "NOT_REACHED") redirect(openQuestionHref(data));
   }
   throw error;
 };

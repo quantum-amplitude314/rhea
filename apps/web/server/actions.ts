@@ -3,7 +3,7 @@
 import { ORPCError } from "@orpc/client";
 import type { Submission } from "@rhea/contracts";
 import { RedirectType, redirect } from "next/navigation";
-import { FIRST_POSITION, questionHref, reflectionHref } from "@/lib/navigation";
+import { FIRST_POSITION, openQuestionHref, questionHref, reflectionHref } from "@/lib/navigation";
 import { apiClient } from "@/server/api";
 import { writeSessionId } from "@/server/session-cookie";
 
@@ -35,8 +35,9 @@ export const submitAnswer = async (submission: Submission) => {
   const { position } = submission;
   await apiClient.interview.submit(submission).catch((error: unknown) => {
     if (!(error instanceof ORPCError)) throw error;
-    const { code } = error;
+    const { code, data } = error;
     if (code === "UNAUTHORIZED") redirect("/");
+    if (code === "NOT_REACHED") redirect(openQuestionHref(data));
     if (code !== "CONFLICT") throw error;
   });
 

@@ -3,6 +3,7 @@ import { z } from "zod";
 import {
   answerReceiptSchema,
   experienceResultSchema,
+  openPositionSchema,
   questionViewSchema,
   reflectionViewSchema,
   sessionSchema,
@@ -14,6 +15,12 @@ const authenticated = oc.errors({
   UNAUTHORIZED: { message: "No active interview session" },
   NOT_FOUND: { message: "Interview resource not found" },
 });
+
+const NOT_REACHED = {
+  status: 409,
+  message: "The interview has not reached this step",
+  data: openPositionSchema,
+};
 
 const positionInputSchema = z.object({
   position: z.coerce.number<number>().int().min(1),
@@ -27,11 +34,12 @@ export const contract = {
       .input(startInputSchema)
       .output(sessionSchema),
     question: authenticated
+      .errors({ NOT_REACHED })
       .route({ method: "GET", path: "/interview/questions/{position}" })
       .input(positionInputSchema)
       .output(questionViewSchema),
     submit: authenticated
-      .errors({ CONFLICT: { message: "Question already answered" } })
+      .errors({ CONFLICT: { message: "Question already answered" }, NOT_REACHED })
       .route({ method: "POST", path: "/interview/answers" })
       .input(submissionSchema)
       .output(answerReceiptSchema),
@@ -40,6 +48,7 @@ export const contract = {
       .input(positionInputSchema)
       .output(reflectionViewSchema),
     result: authenticated
+      .errors({ NOT_REACHED })
       .route({ method: "GET", path: "/interview/result" })
       .output(experienceResultSchema),
   },
@@ -56,6 +65,8 @@ export {
   type InteractionSignal,
   type InterviewSession,
   interactionSignalSchema,
+  type OpenPosition,
+  openPositionSchema,
   type QuestionView,
   questionViewSchema,
   type ReflectionView,

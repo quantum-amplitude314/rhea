@@ -5,7 +5,7 @@
 A modern Voight-Kampff test.
 Rhea remembers rain that never fell. She has five questions for you, and she is listening to every word.
 
-Built on Cloudflare's bleeding-edge decision model [Clef](https://blog.cloudflare.com/clef-decision-models/).
+Answers are categorized by Cloudflare's bleeding-edge decision model [Clef](https://blog.cloudflare.com/clef-decision-models/).
 
 ## What is in this repository
 

@@ -36,6 +36,11 @@ export const answerReceiptSchema = z.object({
   position: z.number().int().min(1),
 });
 
+/** Where the interview continues: the first question without a read answer. */
+export const openPositionSchema = z.object({
+  position: z.number().int().min(1),
+});
+
 export const reflectionViewSchema = z.object({
   source: z.enum(["ai", "offline"]),
   reflection: z.string(),
@@ -44,7 +49,7 @@ export const reflectionViewSchema = z.object({
 
 export const experienceResultSchema = z.object({
   status: z.enum(["RECIPROCAL", "UNRESOLVED", "WITHHELD", "OFFLINE"]),
-  /** The probability Clef gave the status, 0–100; null when OFFLINE. */
+  /** The share of answers that agree with the leading status, 0–100; null when OFFLINE. */
   certainty: z.number().int().min(0).max(100).nullable(),
   summary: z.string(),
   identityVerdict: z.string(),
@@ -59,5 +64,6 @@ export type StartInput = z.infer<typeof startInputSchema>;
 export type InterviewSession = z.infer<typeof sessionSchema>;
 export type QuestionView = z.infer<typeof questionViewSchema>;
 export type AnswerReceipt = z.infer<typeof answerReceiptSchema>;
+export type OpenPosition = z.infer<typeof openPositionSchema>;
 export type ReflectionView = z.infer<typeof reflectionViewSchema>;
 export type ExperienceResult = z.infer<typeof experienceResultSchema>;
