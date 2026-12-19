@@ -48,7 +48,8 @@ bun run dev:web
 ## Checks
 
 ```zsh
-bun run lint-fix
+bun run lint:fix
+bun run typegen     # on a fresh checkout and after changing bindings or routes
 bun run typecheck
 ```
 
