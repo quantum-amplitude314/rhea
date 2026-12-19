@@ -17,10 +17,9 @@ export default async function ResultPage({ searchParams }: PageProps<"/result">)
   const [result, { details }] = await Promise.all([loadResult(), searchParams]);
   const {
     status,
+    certainty,
     identityVerdict,
     summary,
-    empathicResonance,
-    narrativeCoherence,
     averageFirstInputTime,
     averageResponseTime,
     revisions,
@@ -42,6 +41,9 @@ export default async function ResultPage({ searchParams }: PageProps<"/result">)
           <div className={styles.verdict}>
             <strong>{status}</strong>
             <span className="meta-label">{identityVerdict}</span>
+            <span className="meta-label">
+              CERTAINTY {certainty === null ? "--" : `${certainty}%`}
+            </span>
           </div>
 
           <p className={styles.summary}>{summary}</p>
@@ -77,17 +79,6 @@ export default async function ResultPage({ searchParams }: PageProps<"/result">)
                 <Orbit aria-hidden="true" />
                 <h2 className="meta-label font-medium">DETAILS</h2>
               </div>
-
-              <dl className={styles.dimensions}>
-                <div>
-                  <dt className="meta-label">EMPATHIC RESONANCE</dt>
-                  <dd>{empathicResonance}</dd>
-                </div>
-                <div>
-                  <dt className="meta-label">NARRATIVE COHERENCE</dt>
-                  <dd>{narrativeCoherence}</dd>
-                </div>
-              </dl>
 
               <div className={styles.signals}>
                 <span className="meta-label font-medium">BEHAVIORAL ECHO</span>

@@ -2,24 +2,22 @@
 
 ![The Rhea Project: Do you dream or remember?](apps/web/public/og-image-v1.jpg)
 
-A modern Voight-Kampff test adaptation.
-Rhea, a synthetic being, asks five questions and you answer in your own words.
-A small Mistral AI model categorizes each answer.
-The app's own algorithm and data model decide how Rhea replies and what the final verdict is.
+A modern Voight-Kampff test.
+Rhea remembers rain that never fell. She has five questions for you, and she is listening to every word.
+
+Built on Cloudflare's bleeding-edge decision model [Clef](https://blog.cloudflare.com/clef-decision-models/).
 
 ## What is in this repository
 
 The frontend (`apps/web`) and the API contract (`packages/contracts`). The API is not
-included: implement `@rhea/contracts` in `apps/api` with any model or stack, recommending,
-for example, the new Cloudflare [Clef](https://blog.cloudflare.com/clef-decision-models/),
-released on 2026-10-01.
+included: implement `@rhea/contracts` in `apps/api` with any model or stack.
 
 ## Architecture
 
 ```text
 Browser ──► Next.js on Cloudflare Workers ──► rhea-api Worker
-            Server Components                  questions, classification,
-            Server Actions                     scoring, storage
+            Server Components                  questions, Clef readings,
+            Server Actions                     verdict, storage
 ```
 
 - The browser talks only to the Next.js app. Server Components and Server Actions

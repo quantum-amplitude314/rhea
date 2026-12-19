@@ -44,10 +44,10 @@ export const reflectionViewSchema = z.object({
 
 export const experienceResultSchema = z.object({
   status: z.enum(["RECIPROCAL", "UNRESOLVED", "WITHHELD", "OFFLINE"]),
+  /** The probability Clef gave the status, 0–100; null when OFFLINE. */
+  certainty: z.number().int().min(0).max(100).nullable(),
   summary: z.string(),
   identityVerdict: z.string(),
-  empathicResonance: z.string(),
-  narrativeCoherence: z.string(),
   averageResponseTime: z.string(),
   averageFirstInputTime: z.string(),
   revisions: z.number().int().nonnegative(),

@@ -33,8 +33,8 @@ export default function InvitationPage() {
         </div>
       </div>
       <p className={styles.note}>
-        A modern Voight-Kampff test adaptation. Answers are categorized by a small Mistral AI model
-        and scored by the app's own algorithm and data model.
+        A modern Voight-Kampff test adaptation. Answers are categorized by Cloudflare's Clef
+        decision model.
       </p>
     </>
   );
