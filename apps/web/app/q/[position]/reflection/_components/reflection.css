@@ -60,15 +60,6 @@
   letter-spacing: inherit;
 }
 
-.reflection-echo {
-  max-width: 40rem;
-  margin: 0;
-  color: color-mix(in oklab, var(--electric-magenta) 65%, var(--foreground));
-  font-size: var(--text-supporting);
-  font-style: italic;
-  line-height: 1.6;
-}
-
 .listening-indicator {
   display: flex;
   gap: 0.55rem;

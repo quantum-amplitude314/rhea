@@ -20,11 +20,15 @@ export default async function ResultPage({ searchParams }: PageProps<"/result">)
     certainty,
     identityVerdict,
     summary,
+    closingLine,
+    hesitationLine,
+    echo,
     averageFirstInputTime,
     averageResponseTime,
     revisions,
   } = result;
   const detailsOpen = details === "open";
+  const rheaLastWords = [closingLine, hesitationLine].filter(Boolean).join(" ");
 
   return (
     <>
@@ -48,10 +52,14 @@ export default async function ResultPage({ searchParams }: PageProps<"/result">)
 
           <p className={styles.summary}>{summary}</p>
 
-          <blockquote className="rhea-quote">
-            “I was supposed to prove that I was alive. You answered as if your own life depended on
-            it.”
-          </blockquote>
+          <blockquote className="rhea-quote">“{rheaLastWords}”</blockquote>
+
+          {echo ? (
+            <figure className={styles.echo}>
+              <figcaption className="meta-label">YOU SAID</figcaption>
+              <blockquote>“{echo}”</blockquote>
+            </figure>
+          ) : null}
 
           <div className="result-actions">
             <Link

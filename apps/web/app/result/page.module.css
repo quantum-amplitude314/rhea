@@ -32,6 +32,23 @@
   line-height: 1.7;
 }
 
+.echo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.echo blockquote {
+  max-width: 40rem;
+  margin: 0;
+  color: color-mix(in oklab, var(--foreground) 72%, var(--muted-foreground));
+  font-size: var(--text-supporting);
+  font-style: italic;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
 .signals {
   display: flex;
   flex-direction: column;

@@ -15,7 +15,7 @@ export async function RheaReply({
   continueHref: string;
   continueLabel: string;
 }) {
-  const { reflection, echo } = await loadReflection(position);
+  const { reflection } = await loadReflection(position);
 
   return (
     <>
@@ -35,7 +35,6 @@ export async function RheaReply({
             {reflection}
           </TypingAnimation>
         </h1>
-        {echo ? <p className="reflection-echo">“{echo}” — that is the part I will keep.</p> : null}
       </div>
 
       <div className="reflection-actions">

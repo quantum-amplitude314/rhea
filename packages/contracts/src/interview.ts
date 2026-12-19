@@ -44,7 +44,6 @@ export const openPositionSchema = z.object({
 export const reflectionViewSchema = z.object({
   source: z.enum(["ai", "offline"]),
   reflection: z.string(),
-  echo: z.string().nullable(),
 });
 
 export const experienceResultSchema = z.object({
@@ -53,6 +52,12 @@ export const experienceResultSchema = z.object({
   certainty: z.number().int().min(0).max(100).nullable(),
   summary: z.string(),
   identityVerdict: z.string(),
+  /** Rhea's last words, chosen from the answers. */
+  closingLine: z.string(),
+  /** How long the visitor took to start the final answer, against the earlier ones. */
+  hesitationLine: z.string().nullable(),
+  /** The visitor's final answer, shortened. */
+  echo: z.string().nullable(),
   averageResponseTime: z.string(),
   averageFirstInputTime: z.string(),
   revisions: z.number().int().nonnegative(),
