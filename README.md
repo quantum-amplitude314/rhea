@@ -34,6 +34,7 @@ curl -fsSL https://bun.com/install | bash   # see https://bun.com/docs/installat
 bun add -g @biomejs/biome                   # or bun add -d @biomejs/biome
 bun install
 cp apps/web/.env.example apps/web/.env.local
+cp apps/web/wrangler.example.jsonc apps/web/wrangler.jsonc   # set your domain
 ```
 
 ## Development

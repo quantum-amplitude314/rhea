@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "build:worker": "./scripts/build-worker.sh",
-    "preview": "bun run build:worker && opennextjs-cloudflare preview",
+    "preview": "NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA bun run build:worker && opennextjs-cloudflare preview",
     "deploy": "bun run build:worker && opennextjs-cloudflare deploy",
     "upload": "bun run build:worker && opennextjs-cloudflare upload",
     "lint:fix": "biome check --write .",
